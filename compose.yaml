@@ -1,0 +1,23 @@
+services:
+  glimmer:
+    image: glimmer-gateway:trial
+    pull_policy: never
+    network_mode: host
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    user: "${TRIAL_UID:-65532}:${TRIAL_GID:-65532}"
+    environment:
+      LISTEN: "${LISTEN:-127.0.0.1:18081}"
+      CLIENT_IP: "${CLIENT_IP:-}"
+      HELPER: "${HELPER:?Specify Windows Tailscale IPv4 and port}"
+      WOL_MAC: "${WOL_MAC:?Specify wired MAC}"
+      WOL_BROADCAST: "${WOL_BROADCAST:?Specify LAN broadcast IPv4}"
+      START_TIMEOUT: "${START_TIMEOUT:-3m}"
+      REQUEST_TIMEOUT: "${REQUEST_TIMEOUT:-20m}"
+      CLIENT_KEY_FILE: /keys/client.key
+      HELPER_KEY_FILE: /keys/helper.key
+    volumes:
+      - ./keys/client.key:/keys/client.key:ro
+      - ./keys/helper.key:/keys/helper.key:ro

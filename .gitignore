@@ -1,0 +1,11 @@
+/.env
+/keys/
+/data/
+/gateway
+*.key
+*.pem
+*.exe
+*.tar
+*.zip
+*.pfx
+*.test
